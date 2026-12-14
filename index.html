@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello, World!</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        // Configure Tailwind to use Inter font and class-based dark mode
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col justify-between transition-colors duration-300 font-sans antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- Top Navigation / Theme Toggle -->
+    <header class="w-full max-w-5xl mx-auto px-6 py-6 flex justify-between items-center">
+        <div class="flex items-center space-x-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="text-xs font-medium tracking-wider uppercase text-slate-500 dark:text-slate-400">System Ready</span>
+        </div>
+
+        <!-- Theme Switcher Button -->
+        <button 
+            id="theme-toggle" 
+            aria-label="Toggle Dark Mode"
+            class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+            </svg>
+        </button>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow flex items-center justify-center px-6 py-12">
+        <div class="w-full max-w-xl bg-white dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/80 dark:border-slate-800 rounded-3xl p-8 sm:p-12 shadow-xl shadow-slate-200/50 dark:shadow-none text-center transition-all">
+            
+            <!-- Subtle Pill Badge -->
+            <div class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-medium bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-500/20 mb-6">
+                index.html &bull; Ready to Build
+            </div>
+
+            <!-- Primary Heading -->
+            <h1 id="greeting-title" class="text-4xl sm:text-6xl font-bold tracking-tight text-slate-900 dark:text-white mb-4 transition-all duration-300">
+                Hello, World!
+            </h1>
+
+            <!-- Subtitle / Description -->
+            <p id="greeting-subtitle" class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-md mx-auto mb-8 leading-relaxed">
+                Welcome to your new web project. Everything is set up, clean, and ready for great work ahead.
+            </p>
+
+            <!-- Interactive Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+                <button 
+                    id="greet-btn" 
+                    class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-medium text-sm shadow-md shadow-indigo-500/20 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900">
+                    Say Hello 👋
+                </button>
+                
+                <button 
+                    id="copy-btn" 
+                    class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 active:scale-[0.98] text-slate-700 dark:text-slate-200 font-medium text-sm transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-slate-400">
+                    Copy Greeting
+                </button>
+            </div>
+
+            <!-- Custom Toast Feedback Message (Replaces alert) -->
+            <div id="toast-message" class="mt-6 h-6 flex items-center justify-center">
+                <span id="toast-text" class="text-xs font-medium text-emerald-600 dark:text-emerald-400 opacity-0 transition-opacity duration-300">
+                    Copied to clipboard!
+                </span>
+            </div>
+        </div>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="w-full max-w-5xl mx-auto px-6 py-6 text-center text-xs text-slate-400 dark:text-slate-500">
+        Built with clean HTML &amp; Tailwind CSS
+    </footer>
+
+    <!-- Interactive Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Elements
+            const themeToggle = document.getElementById('theme-toggle');
+            const greetBtn = document.getElementById('greet-btn');
+            const copyBtn = document.getElementById('copy-btn');
+            const greetingTitle = document.getElementById('greeting-title');
+            const greetingSubtitle = document.getElementById('greeting-subtitle');
+            const toastText = document.getElementById('toast-text');
+
+            // Initialize theme based on system preference
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.documentElement.classList.add('dark');
+            }
+
+            // Toggle light/dark mode
+            themeToggle.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+            });
+
+            // Multilingual & playful greetings cycle
+            const greetings = [
+                {
+                    title: "Hello, World!",
+                    subtitle: "Welcome to your new web project. Everything is set up, clean, and ready for great work ahead."
+                },
+                {
+                    title: "Hello, Work!",
+                    subtitle: "Time to build something remarkable. Let's turn ideas into reality."
+                },
+                {
+                    title: "Olá, Mundo!",
+                    subtitle: "Bem-vindo ao seu novo projeto web. Tudo pronto para começar."
+                },
+                {
+                    title: "¡Hola, Mundo!",
+                    subtitle: "Bienvenido a tu nuevo proyecto web. Listo para crear."
+                },
+                {
+                    title: "Bonjour, le Monde!",
+                    subtitle: "Bienvenue dans votre nouveau projet web. Prêt à démarrer."
+                }
+            ];
+
+            let currentIndex = 0;
+
+            // Cycle greeting on button click
+            greetBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex + 1) % greetings.length;
+                
+                // Subtle fade effect during text swap
+                greetingTitle.style.opacity = '0';
+                greetingSubtitle.style.opacity = '0';
+
+                setTimeout(() => {
+                    greetingTitle.textContent = greetings[currentIndex].title;
+                    greetingSubtitle.textContent = greetings[currentIndex].subtitle;
+                    greetingTitle.style.opacity = '1';
+                    greetingSubtitle.style.opacity = '1';
+                }, 150);
+            });
+
+            // Show non-intrusive feedback message
+            let toastTimeout;
+            function showToast(message) {
+                toastText.textContent = message;
+                toastText.classList.remove('opacity-0');
+                toastText.classList.add('opacity-100');
+
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toastText.classList.remove('opacity-100');
+                    toastText.classList.add('opacity-0');
+                }, 2200);
+            }
+
+            // Copy current greeting to clipboard using safe fallback method
+            copyBtn.addEventListener('click', () => {
+                const textToCopy = greetingTitle.textContent.trim();
+                const tempInput = document.createElement('textarea');
+                tempInput.value = textToCopy;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                
+                try {
+                    document.execCommand('copy');
+                    showToast(`Copied "${textToCopy}" to clipboard!`);
+                } catch (err) {
+                    showToast('Unable to copy text.');
+                } finally {
+                    document.body.removeChild(tempInput);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
